@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-govPrimary: #1E3A5F;     /* Navy Blue */
+  --color-govSecondary: #4B6B88;   /* Steel Blue */
+  --color-govAccent: #F4A300;      /* Saffron */
+  --color-govSuccess: #2E7D32;     /* Forest Green */
+  --color-govWarning: #F59E0B;     /* Amber */
+  --color-govDanger: #C62828;      /* Government Red */
+  --color-govBackground: #F4F6F8;  /* Light Gray */
+  --color-govBorder: #D6DCE5;      /* Borders */
+  --color-govTextPrimary: #1F2937;  /* Primary Text */
+  --color-govTextSecondary: #6B7280;/* Secondary Text */
+
+  --font-sans: "Inter", "system-ui", "sans-serif";
+}
+
+@layer base {
+  body {
+    @apply bg-govBackground text-govTextPrimary font-sans antialiased;
+  }
+}
+
+/* Custom Scrollbar for Government Dashboard theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F6F8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C1C9D2;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #98A5B3;
+}
+
+/* Micro-animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(244, 163, 0, 0.4);
+  }
+  50% {
+    opacity: .9;
+    transform: scale(1.02);
+    box-shadow: 0 0 12px 4px rgba(244, 163, 0, 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+/* Smooth transition classes */
+.card-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px -5px rgba(30, 58, 95, 0.15);
+  border-color: #1E3A5F;
+}
+
+/* Marquee Text Ticker Animation */
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
